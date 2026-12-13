@@ -66,11 +66,7 @@ Mahasiswa **AI Engineering** di **Institut Teknologi Sepuluh Nopember (ITS)** da
 
 <div align="center">
   <a href="https://github.com/Dackin">
-    <img
-      src="https://github-readme-activity-graph.vercel.app/graph?username=Dackin&bg_color=0A1622&color=5EEAD4&line=4ADE80&point=F59E0B&area=true&area_color=4ADE80&hide_border=false&border_color=1E3A4C&custom_title=Dackin's%20Contribution%20Activity"
-      alt="Dackin's GitHub Activity Graph"
-      width="100%"
-    />
+    <img src="./assets/activity-graph.svg" alt="Dackin's Contribution Activity Graph" width="100%" />
   </a>
 </div>
 
