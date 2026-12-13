@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 344" width="880" height="344" role="img" aria-label="Dackin's Workshop — Animated Dark Deku ASCII Terminal Banner">
+  <defs>
+    <filter id="cyan-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.0" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="art-clip">
+      <rect x="14" y="36" width="346" height="294" rx="8"/>
+    </clipPath>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07111B"/>
+      <stop offset="55%" stop-color="#0A1622"/>
+      <stop offset="100%" stop-color="#0D1E2E"/>
+    </linearGradient>
+  </defs>
+
+  <style><![CDATA[
+    .mono {
+      font-family: "JetBrains Mono", "Fira Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 10.0px;
+      letter-spacing: 0px;
+    }
+    .ui {
+      font-family: "JetBrains Mono", "Fira Code", "SFMono-Regular", Consolas, Menlo, monospace;
+    }
+
+    .bolt-1 { opacity: 0.75; animation: boltFlicker1 2.7s steps(1) infinite; }
+    .bolt-2 { opacity: 0.85; animation: boltFlicker2 3.2s steps(1) infinite; }
+    .bolt-3 { opacity: 0.95; animation: boltFlicker3 2.3s steps(1) infinite; }
+    .bolt-arc-extra { opacity: 0; animation: boltExtra 2.3s steps(1) infinite; }
+    .eye-glow { animation: eyePulse 2.4s ease-in-out infinite; }
+
+    .smoke-1 { opacity: 0.55; animation: smokeDrift1 5.0s linear infinite; }
+    .smoke-2 { opacity: 0.45; animation: smokeDrift2 5.8s linear infinite; animation-delay: -1.9s; }
+    .smoke-3 { opacity: 0.4; animation: smokeDrift3 5.4s linear infinite; animation-delay: -3.6s; }
+
+    .cursor { animation: blink 1.1s steps(1) infinite; }
+    .status-dot { animation: statusPulse 2.2s ease-in-out infinite; }
+
+    @keyframes boltFlicker1 {
+      0%, 100% { opacity: 0.75; }
+      8% { opacity: 1; }
+      13% { opacity: 0.15; }
+      17% { opacity: 0.95; }
+      23% { opacity: 0.1; }
+      60% { opacity: 0.15; }
+      64% { opacity: 0.9; }
+      69% { opacity: 0.15; }
+    }
+    @keyframes boltFlicker2 {
+      0%, 100% { opacity: 0.85; }
+      10% { opacity: 0.15; }
+      28% { opacity: 1; }
+      33% { opacity: 0.12; }
+      37% { opacity: 0.95; }
+      43% { opacity: 0.1; }
+      80% { opacity: 0.9; }
+      85% { opacity: 0.15; }
+    }
+    @keyframes boltFlicker3 {
+      0%, 100% { opacity: 0.95; }
+      6% { opacity: 0.2; }
+      11% { opacity: 1; }
+      18% { opacity: 0.15; }
+      48% { opacity: 0.95; }
+      53% { opacity: 0.15; }
+      57% { opacity: 1; }
+      63% { opacity: 0.18; }
+    }
+    @keyframes boltExtra {
+      0%, 100% { opacity: 0; }
+      11% { opacity: 0.9; }
+      16% { opacity: 0; }
+      57% { opacity: 0.85; }
+      62% { opacity: 0; }
+    }
+    @keyframes eyePulse {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 1; }
+    }
+    @keyframes smokeDrift1 {
+      0%   { transform: translate(0px, 26px); opacity: 0; }
+      20%  { transform: translate(4px, 12px); opacity: 0.68; }
+      65%  { transform: translate(-3px, -20px); opacity: 0.55; }
+      100% { transform: translate(6px, -54px); opacity: 0; }
+    }
+    @keyframes smokeDrift2 {
+      0%   { transform: translate(2px, 30px); opacity: 0; }
+      22%  { transform: translate(-4px, 12px); opacity: 0.62; }
+      65%  { transform: translate(5px, -22px); opacity: 0.5; }
+      100% { transform: translate(-2px, -58px); opacity: 0; }
+    }
+    @keyframes smokeDrift3 {
+      0%   { transform: translate(-3px, 24px); opacity: 0; }
+      20%  { transform: translate(3px, 8px); opacity: 0.58; }
+      70%  { transform: translate(-5px, -26px); opacity: 0.45; }
+      100% { transform: translate(3px, -52px); opacity: 0; }
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes statusPulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bolt-1, .bolt-2, .bolt-3, .eye-glow, .smoke-1, .smoke-2, .smoke-3, .cursor, .status-dot {
+        animation: none;
+        opacity: 0.85;
+      }
+      .bolt-arc-extra { animation: none; opacity: 0; }
+    }
+  ]]></style>
+
+  <!-- Outer Terminal Card -->
+  <rect x="1" y="1" width="878" height="342" rx="12" fill="url(#bg-grad)" stroke="#1E3A4C" stroke-width="1.5"/>
+
+  <!-- Terminal Header Bar -->
+  <path d="M 13 1 L 867 1 Q 879 1 879 13 L 879 28 L 1 28 L 1 13 Q 1 1 13 1 Z" fill="#0F2030"/>
+  <line x1="1" y1="28" x2="879" y2="28" stroke="#1E3A4C" stroke-width="1"/>
+  <circle cx="20" cy="14.5" r="4.5" fill="#EF4444" opacity="0.85"/>
+  <circle cx="35" cy="14.5" r="4.5" fill="#F59E0B" opacity="0.85"/>
+  <circle cx="50" cy="14.5" r="4.5" fill="#4ADE80" opacity="0.85"/>
+  <text x="440" y="18.5" text-anchor="middle" class="ui" font-size="11" fill="#64748B">dackin@workshop:~ — neofetch --theme dark-deku</text>
+
+  <!-- Left Column Backdrop -->
+  <rect x="14" y="36" width="346" height="294" rx="8" fill="#060D16" stroke="#162D3E" stroke-width="1"/>
+
+  <!-- Left Column: Dark Deku ASCII (Static Character + Animated Lightning & Smoke) -->
+  <g clip-path="url(#art-clip)" class="mono">
+    <g id="character-static">
+      <text x="24" y="48.0" xml:space="preserve"><tspan fill="#12367e">...</tspan><tspan fill="#123690">.::</tspan><tspan fill="#1236a2">:</tspan><tspan fill="#123690">:</tspan><tspan fill="#1236a2">::</tspan><tspan fill="#1248b4">::</tspan><tspan fill="#125ab4">:</tspan><tspan fill="#125ac6">:</tspan><tspan fill="#125ad8">:</tspan><tspan fill="#125aea">-</tspan><tspan fill="#125ad8">-</tspan><tspan fill="#124890">:</tspan><tspan fill="#12367e">:</tspan>     <tspan fill="#244890">:</tspan><tspan fill="#245ac6">-</tspan><tspan fill="#2448b4">:</tspan><tspan fill="#2448a2">:</tspan><tspan fill="#124890">::</tspan><tspan fill="#1248a2">:</tspan><tspan fill="#244890">::::</tspan><tspan fill="#12367e">:.</tspan><tspan fill="#12366c">....</tspan>    <tspan fill="#243648">.</tspan><tspan fill="#242436">:</tspan><tspan fill="#482448">-</tspan><tspan fill="#5a3648">-</tspan><tspan fill="#6c4848">===</tspan><tspan fill="#6c3648">=</tspan><tspan fill="#5a3648">=</tspan></text>
+      <text x="24" y="57.5" xml:space="preserve"><tspan fill="#12367e">....</tspan><tspan fill="#123690">..:</tspan><tspan fill="#1236a2">:</tspan><tspan fill="#1248b4">:::</tspan><tspan fill="#1248c6">:</tspan><tspan fill="#125ac6">:</tspan><tspan fill="#125ad8">-</tspan><tspan fill="#125aea">-</tspan><tspan fill="#126cfc">-</tspan><tspan fill="#123690">:</tspan>       <tspan fill="#124890">:</tspan><tspan fill="#1248a2">:</tspan><tspan fill="#12367e">.</tspan>  <tspan fill="#12366c">.</tspan><tspan fill="#12367e">.</tspan>   <tspan fill="#12366c">.</tspan>         <tspan fill="#243648">.</tspan><tspan fill="#36485a">:</tspan><tspan fill="#483648">-</tspan><tspan fill="#6c485a">===</tspan><tspan fill="#6c4848">==</tspan><tspan fill="#6c3648">=</tspan><tspan fill="#5a3648">-</tspan></text>
+      <text x="24" y="66.9" xml:space="preserve"><tspan fill="#12366c">.</tspan> <tspan fill="#12367e">..</tspan><tspan fill="#123690">.:</tspan><tspan fill="#1248a2">:</tspan><tspan fill="#1248b4">:</tspan><tspan fill="#1248c6">:</tspan><tspan fill="#125ac6">::</tspan><tspan fill="#125ad8">:-</tspan><tspan fill="#126cea">-</tspan><tspan fill="#126cfc">-</tspan><tspan fill="#124890">:</tspan>      <tspan fill="#12367e">.</tspan><tspan fill="#124890">::</tspan><tspan fill="#12366c">.</tspan>                <tspan fill="#12365a">.</tspan><tspan fill="#12485a">:</tspan><tspan fill="#245a6c">-</tspan><tspan fill="#5a7e7e">-</tspan><tspan fill="#a27ea2">+</tspan><tspan fill="#7e6c6c">+</tspan><tspan fill="#7e5a6c">+</tspan><tspan fill="#905a6c">+</tspan><tspan fill="#905a5a">+</tspan><tspan fill="#7e485a">=</tspan><tspan fill="#6c4848">=</tspan><tspan fill="#6c3648">=</tspan></text>
+      <text x="24" y="76.3" xml:space="preserve"><tspan fill="#12367e">..</tspan><tspan fill="#123690">.:</tspan><tspan fill="#1248a2">:</tspan><tspan fill="#1248b4">:</tspan><tspan fill="#1248c6">:</tspan><tspan fill="#245ad8">-</tspan><tspan fill="#125aea">-</tspan><tspan fill="#126cea">-</tspan><tspan fill="#125ac6">-</tspan><tspan fill="#1248a2">::</tspan><tspan fill="#125ad8">-</tspan><tspan fill="#125ab4">:</tspan>       <tspan fill="#12487e">::</tspan>              <tspan fill="#12485a">..</tspan><tspan fill="#12365a">.</tspan><tspan fill="#24485a">:</tspan><tspan fill="#24486c">:</tspan><tspan fill="#367e7e">-</tspan><tspan fill="#369090">=</tspan><tspan fill="#5aa2a2">=</tspan><tspan fill="#6cc6b4">+</tspan><tspan fill="#5a907e">+</tspan><tspan fill="#b4d8d8">*</tspan><tspan fill="#d8c6d8">#</tspan><tspan fill="#906c6c">+</tspan><tspan fill="#905a6c">+</tspan><tspan fill="#7e485a">=</tspan><tspan fill="#6c4848">=</tspan></text>
+      <text x="24" y="85.8" xml:space="preserve"><tspan fill="#123690">.:</tspan><tspan fill="#1236a2">:</tspan><tspan fill="#1248b4">::</tspan><tspan fill="#1248c6">:</tspan><tspan fill="#125ad8">-</tspan><tspan fill="#126cea">-</tspan><tspan fill="#127efc">--</tspan><tspan fill="#12486c">:</tspan>          <tspan fill="#12366c">.</tspan><tspan fill="#245a90">:</tspan><tspan fill="#12365a">.</tspan>            <tspan fill="#12365a">.</tspan><tspan fill="#24485a">:</tspan><tspan fill="#12485a">:</tspan><tspan fill="#245a6c">:</tspan><tspan fill="#249090">-</tspan><tspan fill="#36b4b4">=</tspan><tspan fill="#164E63">:::::::</tspan><tspan fill="#d8d8ea">#</tspan><tspan fill="#906c6c">+</tspan><tspan fill="#905a6c">+</tspan><tspan fill="#7e485a">=</tspan><tspan fill="#6c4848">=</tspan></text>
+      <text x="24" y="95.2" xml:space="preserve"><tspan fill="#1236a2">:</tspan><tspan fill="#1248b4">::</tspan><tspan fill="#1248c6">:</tspan><tspan fill="#125ad8">-</tspan><tspan fill="#126cea">-</tspan><tspan fill="#127efc">-</tspan><tspan fill="#1290fc">=</tspan><tspan fill="#2490fc">=</tspan><tspan fill="#1290fc">=</tspan><tspan fill="#12b4a2">=</tspan><tspan fill="#129090">-</tspan><tspan fill="#00485a">.</tspan><tspan fill="#12485a">:</tspan><tspan fill="#127e7e">-</tspan><tspan fill="#006c6c">:</tspan><tspan fill="#005a6c">::</tspan>  <tspan fill="#004848">.</tspan><tspan fill="#125a6c">:</tspan><tspan fill="#12486c">:</tspan><tspan fill="#125a6c">:</tspan><tspan fill="#125a5a">:</tspan><tspan fill="#00485a">:</tspan><tspan fill="#12485a">:</tspan><tspan fill="#00485a">.</tspan>  <tspan fill="#00485a">..:</tspan><tspan fill="#12365a">.</tspan><tspan fill="#12485a">.</tspan><tspan fill="#125a6c">:</tspan><tspan fill="#126c7e">-</tspan><tspan fill="#127e90">-</tspan><tspan fill="#164E63">:::::::</tspan><tspan fill="#36ead8">+</tspan><tspan fill="#48b4a2">=</tspan><tspan fill="#363648">.</tspan><tspan fill="#483648">.....</tspan><tspan fill="#363636">.</tspan></text>
+      <text x="24" y="104.7" xml:space="preserve"><tspan fill="#1248b4">::</tspan><tspan fill="#125ac6">:</tspan><tspan fill="#125ad8">-</tspan><tspan fill="#127eea">-</tspan><tspan fill="#1290fc">-</tspan><tspan fill="#12a2fc">=</tspan><tspan fill="#12b4fc">=</tspan><tspan fill="#12c6fc">+</tspan><tspan fill="#164E63">:</tspan><tspan fill="#12fcc6">+</tspan><tspan fill="#12a290">-</tspan><tspan fill="#127e6c">-</tspan><tspan fill="#12907e">-</tspan><tspan fill="#00907e">-</tspan><tspan fill="#12907e">-</tspan><tspan fill="#126c6c">:</tspan><tspan fill="#006c6c">:</tspan><tspan fill="#12907e">-</tspan><tspan fill="#00a290">-</tspan><tspan fill="#007e7e">-</tspan><tspan fill="#006c6c">:</tspan><tspan fill="#127e6c">-</tspan><tspan fill="#127e7e">-</tspan><tspan fill="#126c6c">::</tspan><tspan fill="#12485a">:</tspan><tspan fill="#00485a">....</tspan><tspan fill="#005a5a">:</tspan><tspan fill="#006c6c">:</tspan><tspan fill="#007e7e">-</tspan><tspan fill="#127e7e">-</tspan><tspan fill="#12a290">-</tspan><tspan fill="#12b4a2">=</tspan><tspan fill="#164E63">::::::</tspan><tspan fill="#36d8b4">+</tspan><tspan fill="#24a290">=</tspan><tspan fill="#127e6c">-</tspan><tspan fill="#125a5a">::</tspan><tspan fill="#244848">:</tspan><tspan fill="#5a486c">-</tspan><tspan fill="#483648">...</tspan><tspan fill="#363636">.</tspan></text>
+      <text x="24" y="114.1" xml:space="preserve"><tspan fill="#1248b4">:</tspan><tspan fill="#125ab4">:</tspan><tspan fill="#125ac6">-</tspan><tspan fill="#126cd8">-</tspan><tspan fill="#127efc">-</tspan><tspan fill="#12a2fc">=</tspan><tspan fill="#00b4fc">=</tspan><tspan fill="#164E63">:::</tspan><tspan fill="#12fcb4">+</tspan><tspan fill="#12eab4">++</tspan><tspan fill="#12d8b4">=</tspan><tspan fill="#12a290">-</tspan><tspan fill="#12b490">=</tspan><tspan fill="#12d8a2">=</tspan><tspan fill="#00fcc6">+</tspan><tspan fill="#00d8a2">=</tspan><tspan fill="#00a290">-</tspan><tspan fill="#00907e">-</tspan><tspan fill="#12907e">-</tspan><tspan fill="#00907e">-</tspan><tspan fill="#12907e">-</tspan><tspan fill="#126c6c">:</tspan><tspan fill="#12485a">.</tspan><tspan fill="#00485a">.::::</tspan><tspan fill="#005a6c">:</tspan><tspan fill="#006c6c">:</tspan><tspan fill="#129090">-</tspan><tspan fill="#12a290">-</tspan><tspan fill="#12b4a2">=</tspan><tspan fill="#00b4a2">=</tspan><tspan fill="#164E63">::::::</tspan><tspan fill="#12d8b4">+</tspan><tspan fill="#00b490">-</tspan><tspan fill="#126c6c">:</tspan><tspan fill="#125a5a">:::</tspan><tspan fill="#245a5a">:</tspan><tspan fill="#7e6c7e">=</tspan><tspan fill="#363636">.</tspan><tspan fill="#6c4848">=</tspan><tspan fill="#6c3648">=</tspan></text>
+      <text x="24" y="123.6" xml:space="preserve"><tspan fill="#1248b4">:</tspan><tspan fill="#125ab4">:</tspan><tspan fill="#126cd8">-</tspan><tspan fill="#127eea">-</tspan><tspan fill="#12a2fc">=</tspan><tspan fill="#12c6fc">=</tspan><tspan fill="#164E63">:::</tspan><tspan fill="#24c6c6">=</tspan><tspan fill="#12eab4">+</tspan><tspan fill="#12fcc6">++</tspan><tspan fill="#12d8b4">==</tspan><tspan fill="#00b490">+</tspan><tspan fill="#00a290">+</tspan><tspan fill="#00d8a2">=</tspan><tspan fill="#00c690">=</tspan><tspan fill="#00c6a2">=</tspan><tspan fill="#12c6a2">=</tspan><tspan fill="#12b490">=</tspan><tspan fill="#12907e">-</tspan><tspan fill="#126c6c">-</tspan><tspan fill="#00485a">:</tspan><tspan fill="#005a6c">:::::</tspan><tspan fill="#006c6c">:</tspan><tspan fill="#006c7e">:</tspan><tspan fill="#127e7e">-</tspan><tspan fill="#12907e">-</tspan><tspan fill="#164E63">:::::</tspan><tspan fill="#6c7e7e">:</tspan><tspan fill="#7e7e7e">:</tspan><tspan fill="#6c7e7e">::</tspan><tspan fill="#5a6c7e">:</tspan><tspan fill="#5aa290">*</tspan><tspan fill="#36906c">=</tspan><tspan fill="#366c5a">-</tspan><tspan fill="#5a7e6c">=</tspan><tspan fill="#363636">..</tspan><tspan fill="#483648">.</tspan><tspan fill="#362436">.</tspan><tspan fill="#6c4848">==</tspan></text>
+      <text x="24" y="133.1" xml:space="preserve"><tspan fill="#1248b4">:</tspan><tspan fill="#125ac6">:</tspan><tspan fill="#126cd8">-</tspan><tspan fill="#1290fc">==</tspan><tspan fill="#164E63">:::::</tspan><tspan fill="#12eab4">+</tspan><tspan fill="#12fcc6">+</tspan><tspan fill="#12d8b4">=</tspan><tspan fill="#00fcb4">+</tspan><tspan fill="#164E63">::</tspan><tspan fill="#00eab4">+</tspan><tspan fill="#00fcb4">++</tspan><tspan fill="#12d8b4">=</tspan><tspan fill="#12907e">-</tspan><tspan fill="#125a6c">:</tspan><tspan fill="#127e7e">-</tspan><tspan fill="#125a6c">:</tspan><tspan fill="#005a5a">:</tspan><tspan fill="#005a6c">::::</tspan><tspan fill="#006c7e">::</tspan><tspan fill="#006c6c">:</tspan><tspan fill="#125a6c">:</tspan><tspan fill="#12486c">:</tspan><tspan fill="#24a2a2">=</tspan><tspan fill="#369090">+</tspan><tspan fill="#164E63">::</tspan><tspan fill="#486c6c">:</tspan><tspan fill="#6c6c6c">:</tspan><tspan fill="#6c6c7e">:</tspan><tspan fill="#7e7e7e">::</tspan><tspan fill="#7e6c7e">:</tspan><tspan fill="#6c6c6c">:</tspan><tspan fill="#5a4848">.</tspan><tspan fill="#483648">.....</tspan><tspan fill="#483636">...</tspan></text>
+      <text x="24" y="142.5" xml:space="preserve"><tspan fill="#125ac6">:</tspan><tspan fill="#126cd8">-</tspan><tspan fill="#1290ea">-</tspan><tspan fill="#1290fc">=</tspan><tspan fill="#164E63">:::::::</tspan><tspan fill="#00eac6">+</tspan><tspan fill="#00fcc6">+</tspan><tspan fill="#164E63">:::</tspan><tspan fill="#00b490">+</tspan><tspan fill="#00eaa2">=</tspan><tspan fill="#12907e">-</tspan><tspan fill="#12485a">:</tspan>  <tspan fill="#127e7e">-</tspan><tspan fill="#005a6c">:::::</tspan><tspan fill="#125a6c">:</tspan><tspan fill="#126c7e">:</tspan><tspan fill="#005a6c">:</tspan><tspan fill="#12485a">.</tspan> <tspan fill="#12485a">.</tspan><tspan fill="#006c5a">:</tspan><tspan fill="#12c6a2">=</tspan><tspan fill="#164E63">::</tspan><tspan fill="#365a5a">:</tspan><tspan fill="#6c6c6c">:</tspan><tspan fill="#7e7e7e">:::</tspan><tspan fill="#7e6c6c">:</tspan><tspan fill="#6c5a5a">:</tspan><tspan fill="#5a485a">:</tspan><tspan fill="#5a4848">...</tspan><tspan fill="#5a485a">::::</tspan><tspan fill="#5a4848">:</tspan></text>
+      <text x="24" y="151.9" xml:space="preserve"><tspan fill="#126cc6">-</tspan><tspan fill="#127eea">-</tspan><tspan fill="#1290fc">-</tspan><tspan fill="#00a2fc">=</tspan><tspan fill="#164E63">::::</tspan><tspan fill="#00c6fc">=</tspan><tspan fill="#164E63">::</tspan><tspan fill="#00eab4">+</tspan><tspan fill="#164E63">:::</tspan><tspan fill="#12eac6">+</tspan><tspan fill="#127e7e">-</tspan><tspan fill="#12365a">.</tspan>    <tspan fill="#127e7e">-</tspan><tspan fill="#125a6c">:</tspan><tspan fill="#005a6c">::::</tspan><tspan fill="#00485a">:</tspan><tspan fill="#12485a">:</tspan>  <tspan fill="#129090">-</tspan><tspan fill="#12c6c6">=</tspan><tspan fill="#12d8c6">+</tspan><tspan fill="#164E63">:::</tspan><tspan fill="#6c7e7e">:</tspan><tspan fill="#7e7e90">::</tspan><tspan fill="#7e7e7e">:</tspan><tspan fill="#7e6c7e">:</tspan><tspan fill="#7e6c6c">:</tspan><tspan fill="#6c5a6c">:</tspan><tspan fill="#6c5a5a">:::::::</tspan><tspan fill="#5a485a">:</tspan><tspan fill="#5a4848">:</tspan></text>
+      <text x="24" y="161.4" xml:space="preserve"><tspan fill="#125ad8">-</tspan><tspan fill="#1290fc">-</tspan><tspan fill="#164E63">::::</tspan><tspan fill="#00b4fc">=</tspan><tspan fill="#12c6fc">=</tspan><tspan fill="#12d8c6">=</tspan><tspan fill="#164E63">:</tspan><tspan fill="#12d8b4">=</tspan><tspan fill="#12fcc6">+</tspan><tspan fill="#164E63">:</tspan><tspan fill="#12eab4">+</tspan><tspan fill="#12907e">-</tspan><tspan fill="#125a6c">::</tspan><tspan fill="#12485a">:.</tspan>  <tspan fill="#004848">.</tspan><tspan fill="#12907e">-</tspan><tspan fill="#006c6c">::</tspan><tspan fill="#126c7e">:</tspan><tspan fill="#005a6c">:</tspan><tspan fill="#125a6c">:</tspan><tspan fill="#1290a2">-</tspan><tspan fill="#12c6b4">=</tspan><tspan fill="#164E63">::::::::</tspan><tspan fill="#c6eaea">@</tspan><tspan fill="#7e7e90">:</tspan><tspan fill="#7e7e7e">:</tspan><tspan fill="#7e6c6c">:</tspan><tspan fill="#6c6c6c">:</tspan><tspan fill="#6c5a5a">::::::::</tspan><tspan fill="#5a485a">:</tspan><tspan fill="#5a4848">:.</tspan></text>
+      <text x="24" y="170.8" xml:space="preserve"><tspan fill="#164E63">:::::::</tspan><tspan fill="#12b4ea">=</tspan><tspan fill="#12eab4">+</tspan><tspan fill="#12fcc6">+</tspan><tspan fill="#00b490">==</tspan><tspan fill="#00a290">-</tspan><tspan fill="#006c6c">:</tspan><tspan fill="#005a5a">:</tspan>  <tspan fill="#127e7e">-</tspan><tspan fill="#00485a">.</tspan> <tspan fill="#126c6c">:</tspan><tspan fill="#24a2a2">=</tspan><tspan fill="#007e7e">-</tspan><tspan fill="#2490a2">-</tspan><tspan fill="#247e90">-</tspan><tspan fill="#006c6c">:</tspan><tspan fill="#127e90">-</tspan><tspan fill="#164E63">::::</tspan><tspan fill="#12c6b4">=</tspan><tspan fill="#12d8c6">=</tspan><tspan fill="#164E63">:::</tspan><tspan fill="#5ad8b4">+</tspan><tspan fill="#48485a">.</tspan><tspan fill="#6c6c6c">:</tspan><tspan fill="#7e7e7e">:</tspan><tspan fill="#7e6c6c">:</tspan><tspan fill="#6c6c5a">:</tspan><tspan fill="#6c5a5a">::::::::</tspan><tspan fill="#5a4848">:.</tspan><tspan fill="#483648">..</tspan></text>
+      <text x="24" y="180.3" xml:space="preserve"><tspan fill="#164E63">::</tspan><tspan fill="#24a2ea">=</tspan><tspan fill="#36c6fc">+</tspan><tspan fill="#164E63">:::</tspan><tspan fill="#12a2c6">=</tspan><tspan fill="#12a290">-</tspan><tspan fill="#00a290">-</tspan><tspan fill="#127e7e">-</tspan><tspan fill="#249090">-</tspan><tspan fill="#129090">-</tspan><tspan fill="#007e90">--</tspan><tspan fill="#127e7e">-</tspan> <tspan fill="#247e7e">-</tspan><tspan fill="#48a290">=</tspan><tspan fill="#b4d8fc">#</tspan><tspan fill="#369090">=</tspan><tspan fill="#48b4b4">=</tspan><tspan fill="#247e90">-</tspan><tspan fill="#2490a2">-</tspan><tspan fill="#48c6d8">+</tspan><tspan fill="#24d8d8">+</tspan><tspan fill="#164E63">:</tspan><tspan fill="#12d8d8">+</tspan><tspan fill="#127e90">-</tspan><tspan fill="#129090">-</tspan>  <tspan fill="#12485a">:</tspan><tspan fill="#247e6c">-</tspan><tspan fill="#364848">.</tspan><tspan fill="#5a5a48">:</tspan><tspan fill="#6c5a5a">:::</tspan><tspan fill="#6c6c6c">:</tspan><tspan fill="#6c6c5a">:</tspan><tspan fill="#6c5a5a">:</tspan><tspan fill="#5a5a48">:</tspan><tspan fill="#5a4848">:</tspan><tspan fill="#6c5a5a">:::</tspan><tspan fill="#5a4848">:::.</tspan><tspan fill="#483648">.</tspan><tspan fill="#483636">.</tspan><tspan fill="#362436">.</tspan></text>
+      <text x="24" y="189.8" xml:space="preserve"><tspan fill="#1248b4">:</tspan><tspan fill="#1248c6">:</tspan><tspan fill="#005ac6">:::</tspan><tspan fill="#006cc6">--</tspan><tspan fill="#007ec6">-</tspan><tspan fill="#006c90">:</tspan><tspan fill="#005a6c">:</tspan><tspan fill="#48a2a2">=</tspan><tspan fill="#164E63">::</tspan><tspan fill="#24c6c6">=</tspan><tspan fill="#1290b4">-</tspan><tspan fill="#4890a2">=</tspan><tspan fill="#164E63">:</tspan><tspan fill="#48a2b4">=</tspan><tspan fill="#366c7e">-</tspan><tspan fill="#6cb4d8">+</tspan><tspan fill="#246c90">-</tspan><tspan fill="#12486c">:</tspan><tspan fill="#48a2b4">=</tspan><tspan fill="#367e90">-</tspan><tspan fill="#36b4c6">=</tspan><tspan fill="#24d8c6">+</tspan><tspan fill="#127e90">-</tspan><tspan fill="#005a6c">:</tspan><tspan fill="#125a6c">:</tspan><tspan fill="#12485a">.</tspan><tspan fill="#124848">..</tspan><tspan fill="#006c6c">:</tspan><tspan fill="#12907e">-</tspan><tspan fill="#48c6a2">+</tspan><tspan fill="#485a5a">:</tspan><tspan fill="#5a5a5a">:</tspan><tspan fill="#6c6c6c">:</tspan><tspan fill="#6c6c5a">:</tspan><tspan fill="#6c5a5a">::::::</tspan><tspan fill="#6c5a48">:</tspan><tspan fill="#5a4848">:::.</tspan><tspan fill="#483648">..</tspan><tspan fill="#483636">.</tspan><tspan fill="#363636">.</tspan></text>
+      <text x="24" y="199.2" xml:space="preserve"><tspan fill="#125ab4">::::</tspan><tspan fill="#126cb4">:</tspan><tspan fill="#006cb4">-</tspan><tspan fill="#006cc6">-</tspan><tspan fill="#127ec6">-</tspan><tspan fill="#005aa2">:</tspan><tspan fill="#48a2b4">=</tspan><tspan fill="#a2c6c6">%</tspan><tspan fill="#164E63">:</tspan><tspan fill="#247e90">-</tspan><tspan fill="#2490a2">-</tspan><tspan fill="#367ea2">-</tspan><tspan fill="#245a6c">:</tspan><tspan fill="#246c90">--</tspan><tspan fill="#245a6c">:</tspan><tspan fill="#5a90a2">=</tspan><tspan fill="#4890b4">=</tspan><tspan fill="#245a7e">:</tspan><tspan fill="#125a7e">:</tspan><tspan fill="#125a6c">:</tspan> <tspan fill="#00485a">:</tspan><tspan fill="#125a6c">:</tspan><tspan fill="#12486c">.</tspan><tspan fill="#12365a">.</tspan>  <tspan fill="#124848">:</tspan><tspan fill="#125a5a">:</tspan><tspan fill="#48907e">=</tspan><tspan fill="#364848">.</tspan><tspan fill="#48485a">:</tspan><tspan fill="#5a5a5a">:</tspan><tspan fill="#6c6c6c">:</tspan><tspan fill="#eab4a2">%</tspan><tspan fill="#d8b4a2">%#</tspan><tspan fill="#c6a290">##</tspan><tspan fill="#d8a290">#</tspan><tspan fill="#c6a290">#</tspan><tspan fill="#c6907e">##</tspan><tspan fill="#b4907e">*</tspan><tspan fill="#b47e7e">*</tspan><tspan fill="#483648">..</tspan><tspan fill="#483636">..</tspan><tspan fill="#483648">.</tspan></text>
+      <text x="24" y="208.6" xml:space="preserve"><tspan fill="#1248a2">::::</tspan><tspan fill="#0048a2">:</tspan><tspan fill="#005aa2">::</tspan><tspan fill="#125aa2">:</tspan><tspan fill="#12487e">:</tspan><tspan fill="#36a2b4">=</tspan><tspan fill="#164E63">:</tspan><tspan fill="#36a2b4">=</tspan><tspan fill="#126c7e">:</tspan><tspan fill="#5a7e90">+</tspan><tspan fill="#5a7ea2">*</tspan> <tspan fill="#eaeafc">#</tspan><tspan fill="#b4c6d8">%</tspan><tspan fill="#4890a2">=</tspan><tspan fill="#7ec6c6">+</tspan><tspan fill="#6c7e90">+</tspan><tspan fill="#245a7e">:</tspan>  <tspan fill="#00485a">:</tspan><tspan fill="#12485a">:</tspan><tspan fill="#125a5a">:</tspan><tspan fill="#127e7e">-</tspan><tspan fill="#00b490">=</tspan><tspan fill="#007e6c">-</tspan><tspan fill="#487e7e">=</tspan><tspan fill="#364848">.</tspan><tspan fill="#484848">.</tspan><tspan fill="#5a5a5a">:</tspan><tspan fill="#c6a290">#</tspan><tspan fill="#eab4a2">%</tspan><tspan fill="#eab4b4">%</tspan><tspan fill="#d8b490">#</tspan><tspan fill="#c6a290">#</tspan><tspan fill="#c69090">##</tspan><tspan fill="#c6907e">#</tspan><tspan fill="#c69090">#</tspan><tspan fill="#c6a290">##</tspan><tspan fill="#c69090">#</tspan><tspan fill="#c6907e">#</tspan><tspan fill="#b47e7e">*</tspan><tspan fill="#5a4848">.</tspan><tspan fill="#483648">.</tspan><tspan fill="#483636">..</tspan><tspan fill="#483648">.</tspan><tspan fill="#484848">.</tspan></text>
+      <text x="24" y="218.1" xml:space="preserve"><tspan fill="#1248a2">::::</tspan><tspan fill="#124890">:</tspan><tspan fill="#004890">::</tspan><tspan fill="#124890">:</tspan><tspan fill="#12487e">.</tspan><tspan fill="#125a7e">:</tspan><tspan fill="#246c7e">-</tspan><tspan fill="#3690a2">=</tspan><tspan fill="#48a2b4">=</tspan><tspan fill="#164E63">:</tspan><tspan fill="#5a7ea2">+</tspan><tspan fill="#12366c">.</tspan><tspan fill="#ead8fc">#</tspan><tspan fill="#fcfcfc">@</tspan><tspan fill="#6cc6d8">+</tspan><tspan fill="#246c7e">-</tspan><tspan fill="#4890a2">=</tspan><tspan fill="#12486c">:</tspan> <tspan fill="#124848">.</tspan><tspan fill="#12485a">.</tspan><tspan fill="#00485a">.</tspan><tspan fill="#00a290">-</tspan><tspan fill="#00eaa2">=</tspan><tspan fill="#48a26c">=</tspan><tspan fill="#6c5a48">-</tspan><tspan fill="#6c4836">=</tspan><tspan fill="#b46c5a">+</tspan><tspan fill="#b45a48">+</tspan><tspan fill="#b46c5a">+</tspan><tspan fill="#b4907e">*</tspan><tspan fill="#d8b4a2">%#</tspan><tspan fill="#d8a290">#</tspan><tspan fill="#c6a290">###</tspan><tspan fill="#c69090">####</tspan><tspan fill="#b4907e">*</tspan><tspan fill="#b47e7e">**</tspan><tspan fill="#5a4848">.</tspan><tspan fill="#483648">....</tspan><tspan fill="#484848">.</tspan></text>
+      <text x="24" y="227.5" xml:space="preserve"><tspan fill="#1248a2">:::</tspan><tspan fill="#124890">:::</tspan><tspan fill="#004890">:</tspan><tspan fill="#124890">:</tspan><tspan fill="#12487e">:</tspan><tspan fill="#12486c">:</tspan><tspan fill="#6c7ea2">*</tspan><tspan fill="#164E63">::</tspan><tspan fill="#6cc6d8">+</tspan><tspan fill="#48a2b4">=</tspan><tspan fill="#247ea2">-</tspan><tspan fill="#5a90a2">=</tspan><tspan fill="#fcfcfc">@</tspan><tspan fill="#487ea2">+</tspan><tspan fill="#126c7e">-</tspan><tspan fill="#12485a">::</tspan>   <tspan fill="#124848">.</tspan><tspan fill="#487e5a">-</tspan><tspan fill="#a25a24">+</tspan><tspan fill="#c64824">+</tspan><tspan fill="#b43612">==</tspan><tspan fill="#c63612">+</tspan><tspan fill="#b42412">=</tspan><tspan fill="#c66c48">*</tspan><tspan fill="#eab4a2">%</tspan><tspan fill="#d8907e">#</tspan><tspan fill="#c67e7e">*</tspan><tspan fill="#c6a290">#</tspan><tspan fill="#d8b4a2">#</tspan><tspan fill="#d8a290">#</tspan><tspan fill="#c6907e">##</tspan><tspan fill="#c69090">#</tspan><tspan fill="#b47e7e">*</tspan><tspan fill="#b4907e">**</tspan><tspan fill="#b47e7e">*</tspan><tspan fill="#5a4848">.</tspan><tspan fill="#483648">......</tspan></text>
+      <text x="24" y="237.0" xml:space="preserve"><tspan fill="#1248b4">::</tspan><tspan fill="#1248a2">::</tspan><tspan fill="#124890">::</tspan><tspan fill="#12487e">:</tspan><tspan fill="#124890">::</tspan><tspan fill="#00487e">:</tspan><tspan fill="#246c90">-</tspan><tspan fill="#90b4c6">#</tspan><tspan fill="#164E63">:</tspan><tspan fill="#5ab4c6">+</tspan><tspan fill="#2490b4">-</tspan><tspan fill="#48c6ea">+</tspan><tspan fill="#246c7e">-</tspan><tspan fill="#48b4a2">=</tspan><tspan fill="#246c7e">-</tspan>   <tspan fill="#244848">:</tspan><tspan fill="#5a3624">-</tspan><tspan fill="#b46c24">*</tspan><tspan fill="#d87e24">*</tspan><tspan fill="#fc7e24">**</tspan><tspan fill="#ea5a24">*</tspan><tspan fill="#d84824">+</tspan><tspan fill="#d83612">+</tspan><tspan fill="#b42412">=</tspan><tspan fill="#c65a48">+</tspan><tspan fill="#eab4a2">%</tspan><tspan fill="#b47e6c">*</tspan><tspan fill="#6c2424">-</tspan><tspan fill="#481224">:</tspan><tspan fill="#7e2436">-</tspan><tspan fill="#a25a5a">+</tspan><tspan fill="#a26c6c">*</tspan><tspan fill="#483636">..</tspan><tspan fill="#b47e7e">*</tspan><tspan fill="#c69090">#</tspan><tspan fill="#b4907e">*</tspan><tspan fill="#b47e6c">*</tspan><tspan fill="#5a4848">.</tspan><tspan fill="#484848">.</tspan><tspan fill="#483648">..</tspan><tspan fill="#483636">..</tspan><tspan fill="#483648">..</tspan></text>
+      <text x="24" y="246.4" xml:space="preserve"><tspan fill="#125ad8">--</tspan><tspan fill="#125ac6">-</tspan><tspan fill="#125ab4">:</tspan><tspan fill="#125aa2">::</tspan><tspan fill="#1248a2">:::</tspan><tspan fill="#124890">:</tspan> <tspan fill="#5aa2b4">=</tspan><tspan fill="#c6d8fc">#</tspan><tspan fill="#164E63">:</tspan><tspan fill="#48b4d8">+</tspan><tspan fill="#3690b4">=</tspan><tspan fill="#125a6c">:</tspan>  <tspan fill="#366c48">-</tspan><tspan fill="#7ec648">+</tspan><tspan fill="#b4a224">*</tspan><tspan fill="#eac612">%</tspan><tspan fill="#fcb424">#</tspan><tspan fill="#fc9012">#</tspan><tspan fill="#fc7e24">#</tspan><tspan fill="#ea6c24">*</tspan><tspan fill="#ea5a24">*+</tspan><tspan fill="#d84824">+</tspan><tspan fill="#c63624">=</tspan><tspan fill="#902412">-</tspan><tspan fill="#b44848">+</tspan><tspan fill="#903648">=</tspan><tspan fill="#360012">.</tspan> <tspan fill="#360024">.</tspan><tspan fill="#6c1224">-</tspan><tspan fill="#7e2424">-</tspan><tspan fill="#5a1224">:</tspan><tspan fill="#5a2436">-</tspan><tspan fill="#483636">.</tspan><tspan fill="#b47e7e">*</tspan><tspan fill="#5a4848">.</tspan><tspan fill="#a26c6c">+</tspan><tspan fill="#905a5a">+</tspan><tspan fill="#483636">.</tspan><tspan fill="#362436">.</tspan><tspan fill="#6c4848">=</tspan><tspan fill="#363636">.</tspan><tspan fill="#483636">.</tspan><tspan fill="#483648">..</tspan><tspan fill="#484848">.</tspan></text>
+      <text x="24" y="255.9" xml:space="preserve"><tspan fill="#2490fc">=</tspan><tspan fill="#3690fc">=</tspan><tspan fill="#367eea">=</tspan><tspan fill="#246cd8">---</tspan><tspan fill="#246cc6">--</tspan><tspan fill="#245ac6">-</tspan><tspan fill="#127ec6">-</tspan><tspan fill="#164E63">:</tspan><tspan fill="#12b4d8">=</tspan><tspan fill="#164E63">:</tspan><tspan fill="#36c6c6">=</tspan><tspan fill="#125a90">:</tspan> <tspan fill="#12485a">:</tspan><tspan fill="#6c6c36">+</tspan><tspan fill="#c6b424">#</tspan><tspan fill="#fcc612">%</tspan><tspan fill="#fcd812">%</tspan><tspan fill="#fcc612">%</tspan><tspan fill="#fca224">#</tspan><tspan fill="#d86c24">**</tspan><tspan fill="#d85a24">*</tspan><tspan fill="#ea5a24">**</tspan><tspan fill="#c64824">+</tspan><tspan fill="#902412">=</tspan><tspan fill="#481212">:</tspan><tspan fill="#360012">.</tspan><tspan fill="#901212">-</tspan><tspan fill="#a22412">-</tspan><tspan fill="#7e2412">-</tspan><tspan fill="#5a1224">:</tspan><tspan fill="#481224">:</tspan><tspan fill="#241212">.</tspan><tspan fill="#241224">:</tspan><tspan fill="#361224">.</tspan><tspan fill="#5a2436">-</tspan><tspan fill="#7e4848">=</tspan><tspan fill="#6c3648">=</tspan><tspan fill="#6c2436">--</tspan><tspan fill="#5a1224">-:</tspan><tspan fill="#5a2436">-</tspan><tspan fill="#6c3648">=</tspan><tspan fill="#6c4848">=</tspan><tspan fill="#363636">.</tspan><tspan fill="#483648">.</tspan><tspan fill="#484848">..</tspan></text>
+      <text x="24" y="265.4" xml:space="preserve"><tspan fill="#48b4fc">++</tspan><tspan fill="#36b4fc">+</tspan><tspan fill="#164E63">:</tspan><tspan fill="#36d8fc">+</tspan><tspan fill="#36a2fc">=</tspan><tspan fill="#367eea">=</tspan><tspan fill="#247eea">-</tspan><tspan fill="#3690ea">=</tspan><tspan fill="#164E63">::::</tspan><tspan fill="#006c90">-</tspan><tspan fill="#242436">:</tspan><tspan fill="#7e6c36">+</tspan><tspan fill="#d8b424">#</tspan><tspan fill="#fcfc12">@@</tspan><tspan fill="#fcd824">%</tspan><tspan fill="#fcb424">%</tspan><tspan fill="#fca236">#</tspan><tspan fill="#ea7e36">*</tspan><tspan fill="#d86c36">*</tspan><tspan fill="#fc7e24">*</tspan><tspan fill="#ea6c24">*</tspan><tspan fill="#b44824">+</tspan><tspan fill="#7e2424">-</tspan><tspan fill="#6c1212">-</tspan><tspan fill="#a22412">-</tspan><tspan fill="#a22424">=</tspan><tspan fill="#5a1212">:</tspan><tspan fill="#482412">:</tspan><tspan fill="#5a2424">-</tspan><tspan fill="#361212">:</tspan><tspan fill="#361224">:</tspan><tspan fill="#481224">::</tspan><tspan fill="#5a2424">-</tspan><tspan fill="#6c2424">-</tspan><tspan fill="#7e2424">-</tspan><tspan fill="#5a2424">-</tspan><tspan fill="#5a2436">---</tspan><tspan fill="#363636">.</tspan><tspan fill="#5a4848">..</tspan><tspan fill="#483648">..</tspan><tspan fill="#484848">.</tspan><tspan fill="#5a4848">...</tspan></text>
+      <text x="24" y="274.8" xml:space="preserve"><tspan fill="#164E63">::::::::::</tspan><tspan fill="#a2a2c6">#</tspan><tspan fill="#5a90c6">=</tspan><tspan fill="#121236">:</tspan><tspan fill="#a2a224">*</tspan><tspan fill="#eac612">%</tspan><tspan fill="#fcc612">%</tspan><tspan fill="#fcd812">%%</tspan><tspan fill="#ea9024">#</tspan><tspan fill="#ea9036">#</tspan><tspan fill="#fca236">#</tspan><tspan fill="#fc7e36">*</tspan><tspan fill="#d86c36">*</tspan><tspan fill="#c66c36">*</tspan><tspan fill="#a24824">+</tspan><tspan fill="#6c2424">-</tspan><tspan fill="#7e2424">-</tspan><tspan fill="#c63624">=</tspan><tspan fill="#ea4812">++</tspan><tspan fill="#b42412">=</tspan><tspan fill="#6c1212">-</tspan><tspan fill="#241212">.</tspan><tspan fill="#240024">.</tspan><tspan fill="#5a1224">:</tspan><tspan fill="#902412">-</tspan><tspan fill="#a23624">==</tspan><tspan fill="#903636">=</tspan><tspan fill="#903648">=</tspan><tspan fill="#7e3648">=</tspan><tspan fill="#6c3648">=</tspan><tspan fill="#483636">.</tspan><tspan fill="#483648">.</tspan><tspan fill="#5a5a5a">:</tspan><tspan fill="#6c5a5a">:::</tspan><tspan fill="#5a485a">::</tspan><tspan fill="#484848">....</tspan></text>
+      <text x="24" y="284.2" xml:space="preserve"><tspan fill="#164E63">::::::::</tspan><tspan fill="#5ab4d8">+</tspan><tspan fill="#12487e">:</tspan><tspan fill="#364848">:</tspan><tspan fill="#907e12">+</tspan><tspan fill="#d8c612">#</tspan><tspan fill="#fcfc00">@</tspan><tspan fill="#fcea00">%</tspan><tspan fill="#fcd812">%</tspan><tspan fill="#eab424">#</tspan><tspan fill="#c66c24">*</tspan><tspan fill="#c66c36">*</tspan><tspan fill="#d87e24">*</tspan><tspan fill="#ea7e36">*</tspan><tspan fill="#b45a24">+</tspan><tspan fill="#6c3624">=-</tspan><tspan fill="#a23612">=</tspan><tspan fill="#ea5a12">+</tspan><tspan fill="#fc5a12">*</tspan><tspan fill="#d84812">+</tspan><tspan fill="#7e3612">=</tspan><tspan fill="#481224">:</tspan><tspan fill="#360024">:</tspan><tspan fill="#5a1224">:</tspan><tspan fill="#a22412">=</tspan><tspan fill="#d83612">+</tspan><tspan fill="#d84812">++</tspan><tspan fill="#b44824">+</tspan><tspan fill="#a23636">=</tspan><tspan fill="#a25a5a">+</tspan><tspan fill="#b47e6c">*</tspan><tspan fill="#5a4848">:</tspan><tspan fill="#b47e7e">*</tspan><tspan fill="#d8a290">#</tspan><tspan fill="#d8b4a2">%</tspan><tspan fill="#d8a2a2">#</tspan><tspan fill="#c6a290">#</tspan><tspan fill="#d8a290">#</tspan><tspan fill="#5a5a5a">:</tspan><tspan fill="#5a4848">.</tspan><tspan fill="#484848">.</tspan><tspan fill="#5a485a">::.</tspan><tspan fill="#484848">.</tspan></text>
+      <text x="24" y="293.7" xml:space="preserve"><tspan fill="#164E63">:::::::</tspan><tspan fill="#0048a2">:</tspan><tspan fill="#12485a">.</tspan><tspan fill="#5a4836">=</tspan><tspan fill="#c6a224">#</tspan><tspan fill="#fcea00">%%</tspan><tspan fill="#fcc612">%</tspan><tspan fill="#fca212">##</tspan><tspan fill="#eaa212">##</tspan><tspan fill="#d89024">#</tspan><tspan fill="#905a24">+</tspan><tspan fill="#5a3624">-</tspan><tspan fill="#7e3624">=</tspan><tspan fill="#c66c12">+</tspan><tspan fill="#fc9012">#</tspan><tspan fill="#ea6c12">*</tspan><tspan fill="#904812">=</tspan><tspan fill="#361212">:</tspan><tspan fill="#360012">.</tspan><tspan fill="#5a1212">:</tspan><tspan fill="#a22412">=</tspan><tspan fill="#d83612">+</tspan><tspan fill="#fc5a12">*</tspan><tspan fill="#ea4812">+</tspan><tspan fill="#c63612">=</tspan><tspan fill="#a22424">=</tspan><tspan fill="#7e2424">-</tspan><tspan fill="#6c2424">-</tspan><tspan fill="#7e3648">=</tspan><tspan fill="#b47e7e">*</tspan><tspan fill="#6c5a5a">:</tspan><tspan fill="#6c6c6c">:</tspan><tspan fill="#6c5a6c">:</tspan><tspan fill="#6c5a5a">:</tspan><tspan fill="#484848">.</tspan><tspan fill="#363648">.</tspan><tspan fill="#363636">.</tspan><tspan fill="#5a485a">::</tspan><tspan fill="#5a5a5a">::</tspan><tspan fill="#5a485a">:</tspan><tspan fill="#48485a">.</tspan><tspan fill="#363648">..</tspan></text>
+      <text x="24" y="303.1" xml:space="preserve"><tspan fill="#164E63">::::::</tspan><tspan fill="#3690b4">=</tspan><tspan fill="#363636">-</tspan><tspan fill="#5a4824">=</tspan><tspan fill="#7e5a12">=</tspan><tspan fill="#d8a212">#</tspan><tspan fill="#fcb412">#</tspan><tspan fill="#fc9012">#</tspan><tspan fill="#fc9000">#</tspan><tspan fill="#fca200">#</tspan><tspan fill="#d8a212">#</tspan><tspan fill="#907e12">+</tspan><tspan fill="#6c4824">=</tspan><tspan fill="#482424">-</tspan><tspan fill="#7e5a12">=</tspan><tspan fill="#d89012">#</tspan><tspan fill="#fca212">#</tspan><tspan fill="#c66c12">+</tspan><tspan fill="#5a3612">-</tspan>  <tspan fill="#7e1224">-</tspan><tspan fill="#c63612">+</tspan><tspan fill="#fc6c12">**</tspan><tspan fill="#b44812">+</tspan><tspan fill="#6c2412">-</tspan><tspan fill="#7e2424">-</tspan><tspan fill="#6c1224">-</tspan><tspan fill="#5a1224">::</tspan><tspan fill="#7e4848">=</tspan><tspan fill="#d8a290">#</tspan><tspan fill="#eac6b4">%</tspan><tspan fill="#6c6c6c">:</tspan><tspan fill="#5a5a5a">:</tspan><tspan fill="#364848">.</tspan><tspan fill="#48c6a2">=</tspan><tspan fill="#12907e">-</tspan><tspan fill="#006c6c">::</tspan><tspan fill="#363648">.</tspan><tspan fill="#5a485a">:</tspan><tspan fill="#5a5a5a">:</tspan><tspan fill="#5a485a">:</tspan><tspan fill="#48485a">.</tspan><tspan fill="#367e90">-</tspan><tspan fill="#125a5a">:</tspan><tspan fill="#48907e">=</tspan></text>
+      <text x="24" y="312.6" xml:space="preserve"><tspan fill="#48c6fc">+</tspan><tspan fill="#36b4fc">+</tspan><tspan fill="#164E63">::::</tspan><tspan fill="#4890a2">=</tspan><tspan fill="#7e7e6c">=</tspan><tspan fill="#5ab490">=</tspan><tspan fill="#48c6a2">+</tspan><tspan fill="#366c6c">-</tspan><tspan fill="#5a2424">-</tspan><tspan fill="#b47e24">*</tspan><tspan fill="#c69012">*</tspan><tspan fill="#906c24">+</tspan><tspan fill="#6c2424">-</tspan><tspan fill="#5a3624">-</tspan><tspan fill="#906c12">+</tspan><tspan fill="#d8a212">##</tspan><tspan fill="#a25a12">+</tspan><tspan fill="#481224">:</tspan> <tspan fill="#5a1224">:</tspan><tspan fill="#a23612">=</tspan><tspan fill="#ea6c12">*</tspan><tspan fill="#fc7e12">#</tspan><tspan fill="#ea7e12">*</tspan><tspan fill="#d85a12">+</tspan><tspan fill="#c63612">=</tspan><tspan fill="#902424">-</tspan><tspan fill="#481224">:</tspan><tspan fill="#361224">:</tspan><tspan fill="#481224">:</tspan><tspan fill="#482424">:</tspan><tspan fill="#6c1224">-</tspan><tspan fill="#a25a5a">+</tspan><tspan fill="#c69090">#</tspan><tspan fill="#a26c6c">+</tspan><tspan fill="#483636">.</tspan><tspan fill="#5a5a6c">-</tspan><tspan fill="#12907e">-</tspan><tspan fill="#00a27e">-</tspan><tspan fill="#127e6c">-</tspan><tspan fill="#125a5a">:</tspan><tspan fill="#006c6c">::</tspan><tspan fill="#48907e">=</tspan><tspan fill="#484848">.</tspan><tspan fill="#48485a">.</tspan><tspan fill="#243648">.</tspan><tspan fill="#366c7e">-</tspan><tspan fill="#363648">.</tspan><tspan fill="#484848">.</tspan></text>
+      <text x="24" y="322.0" xml:space="preserve"><tspan fill="#367efc">=</tspan><tspan fill="#164E63">::::::::</tspan><tspan fill="#36c6ea">+</tspan><tspan fill="#125aa2">:</tspan><tspan fill="#24485a">:</tspan><tspan fill="#5a3624">-</tspan><tspan fill="#a24824">+</tspan><tspan fill="#904824">=</tspan><tspan fill="#b49012">*</tspan><tspan fill="#eab412">#</tspan><tspan fill="#eaa212">#</tspan><tspan fill="#904812">=</tspan><tspan fill="#5a1224">:</tspan><tspan fill="#481224">:</tspan><tspan fill="#6c2424">-</tspan><tspan fill="#b44812">+</tspan><tspan fill="#ea9024">#</tspan><tspan fill="#fca212">#</tspan><tspan fill="#ea9024">#</tspan><tspan fill="#a25a24">+</tspan><tspan fill="#6c2424">-</tspan><tspan fill="#7e3624">=</tspan><tspan fill="#a23636">=</tspan><tspan fill="#7e2436">-</tspan><tspan fill="#124848">:</tspan><tspan fill="#5a2424">--</tspan><tspan fill="#6c1224">-</tspan><tspan fill="#482424">:</tspan><tspan fill="#361224">:</tspan><tspan fill="#5a1224">:</tspan><tspan fill="#481224">::</tspan><tspan fill="#244848">:</tspan><tspan fill="#127e7e">-</tspan><tspan fill="#126c6c">:</tspan><tspan fill="#125a5a">:</tspan><tspan fill="#005a5a">::</tspan><tspan fill="#125a5a">:</tspan><tspan fill="#004848">.</tspan><tspan fill="#12485a">:</tspan><tspan fill="#245a6c">:</tspan><tspan fill="#366c7e">-</tspan><tspan fill="#484848">.</tspan><tspan fill="#5a485a">.</tspan><tspan fill="#484848">.</tspan></text>
+    </g>
+
+    <g id="eye-layer" class="eye-glow" filter="url(#cyan-glow)">
+      <text x="114.3" y="170.8" xml:space="preserve"><tspan fill="#5EEAD4">@@</tspan></text>
+      <text x="120.3" y="180.3" xml:space="preserve"><tspan fill="#5EEAD4">@</tspan></text>
+    </g>
+
+    <g class="smoke-1">
+      <text x="240.7" y="293.7" fill="#CBD5E1" xml:space="preserve"> . ~ o : .</text>
+      <text x="258.8" y="265.4" fill="#94A3B8" xml:space="preserve">o : ~ * °</text>
+      <text x="228.7" y="237.0" fill="#CBD5E1" xml:space="preserve"> . : ~ o</text>
+      <text x="270.8" y="208.6" fill="#D6D3D1" xml:space="preserve">~ ° . : *</text>
+      <text x="246.7" y="180.3" fill="#94A3B8" xml:space="preserve"> . o ~ :</text>
+      <text x="282.9" y="151.9" fill="#CBD5E1" xml:space="preserve">° . ~ o</text>
+    </g>
+    <g class="smoke-2">
+      <text x="252.8" y="303.1" fill="#94A3B8" xml:space="preserve"> : o ~ . °</text>
+      <text x="234.7" y="255.9" fill="#CBD5E1" xml:space="preserve">~ * . o :</text>
+      <text x="276.8" y="227.5" fill="#D6D3D1" xml:space="preserve"> . ~ o °</text>
+      <text x="252.8" y="189.8" fill="#CBD5E1" xml:space="preserve">o : ~ . *</text>
+      <text x="288.9" y="161.4" fill="#94A3B8" xml:space="preserve"> . ° ~ :</text>
+      <text x="264.8" y="133.1" fill="#94A3B8" xml:space="preserve">~ . °</text>
+    </g>
+    <g class="smoke-3">
+      <text x="264.8" y="293.7" fill="#D6D3D1" xml:space="preserve"> ~ ° o .</text>
+      <text x="240.7" y="274.8" fill="#CBD5E1" xml:space="preserve">. : ~ * o</text>
+      <text x="282.9" y="218.1" fill="#94A3B8" xml:space="preserve">o ~ . : °</text>
+      <text x="234.7" y="199.2" fill="#CBD5E1" xml:space="preserve"> . ~ ° :</text>
+      <text x="276.8" y="170.8" fill="#D6D3D1" xml:space="preserve">* . ~ o</text>
+    </g>
+
+    <g class="bolt-1" filter="url(#cyan-glow)">
+      <text x="78.2" y="104.7" xml:space="preserve"><tspan fill="#22D3EE">+</tspan></text>
+      <text x="66.1" y="114.1" xml:space="preserve"><tspan fill="#22D3EE">*#+</tspan></text>
+      <text x="60.1" y="123.6" xml:space="preserve"><tspan fill="#22D3EE">*</tspan><tspan fill="#CFFAFE">@@</tspan></text>
+      <text x="54.1" y="133.1" xml:space="preserve"><tspan fill="#22D3EE">+</tspan><tspan fill="#CFFAFE">@@</tspan><tspan fill="#22D3EE">#*</tspan>    <tspan fill="#22D3EE">**</tspan></text>
+      <text x="48.1" y="142.5" xml:space="preserve"><tspan fill="#22D3EE">+</tspan><tspan fill="#CFFAFE">@@@</tspan><tspan fill="#22D3EE">#**</tspan>  <tspan fill="#22D3EE">***</tspan></text>
+      <text x="48.1" y="151.9" xml:space="preserve"><tspan fill="#22D3EE">#</tspan><tspan fill="#CFFAFE">@</tspan><tspan fill="#22D3EE">#*</tspan> <tspan fill="#22D3EE">**</tspan> <tspan fill="#22D3EE">***</tspan></text>
+      <text x="36.0" y="161.4" xml:space="preserve"><tspan fill="#22D3EE">+</tspan><tspan fill="#CFFAFE">@@</tspan><tspan fill="#22D3EE">+</tspan>   <tspan fill="#22D3EE">*</tspan>  <tspan fill="#22D3EE">*</tspan></text>
+      <text x="24.0" y="170.8" xml:space="preserve"><tspan fill="#22D3EE">+</tspan><tspan fill="#CFFAFE">@@@</tspan><tspan fill="#22D3EE">#**</tspan></text>
+      <text x="24.0" y="180.3" xml:space="preserve"><tspan fill="#22D3EE">+*</tspan>  <tspan fill="#22D3EE">*++</tspan></text>
+      <text x="90.2" y="189.8" xml:space="preserve"><tspan fill="#CFFAFE">@</tspan><tspan fill="#22D3EE">*</tspan>   <tspan fill="#22D3EE">#</tspan></text>
+      <text x="90.2" y="199.2" xml:space="preserve"><tspan fill="#CFFAFE">@</tspan></text>
+      <text x="84.2" y="208.6" xml:space="preserve"><tspan fill="#22D3EE">*</tspan></text>
+    </g>
+    <g class="bolt-2" filter="url(#cyan-glow)">
+      <text x="102.3" y="218.1" xml:space="preserve"><tspan fill="#22D3EE">#</tspan></text>
+      <text x="90.2" y="227.5" xml:space="preserve"><tspan fill="#22D3EE">**</tspan></text>
+      <text x="96.2" y="237.0" xml:space="preserve"><tspan fill="#22D3EE">#</tspan></text>
+      <text x="102.3" y="246.4" xml:space="preserve"><tspan fill="#22D3EE">#</tspan></text>
+      <text x="84.2" y="255.9" xml:space="preserve"><tspan fill="#22D3EE">+</tspan> <tspan fill="#22D3EE">*</tspan></text>
+      <text x="42.1" y="265.4" xml:space="preserve"><tspan fill="#22D3EE">*</tspan>     <tspan fill="#22D3EE">#</tspan><tspan fill="#CFFAFE">@@</tspan><tspan fill="#22D3EE">*</tspan></text>
+      <text x="24.0" y="274.8" xml:space="preserve"><tspan fill="#22D3EE">*#</tspan><tspan fill="#CFFAFE">@@@@</tspan><tspan fill="#22D3EE">#</tspan><tspan fill="#CFFAFE">@@@</tspan></text>
+      <text x="24.0" y="284.2" xml:space="preserve"><tspan fill="#CFFAFE">@@</tspan><tspan fill="#22D3EE">#*#</tspan><tspan fill="#CFFAFE">@</tspan><tspan fill="#22D3EE">#*</tspan></text>
+      <text x="24.0" y="293.7" xml:space="preserve"><tspan fill="#CFFAFE">@</tspan><tspan fill="#22D3EE">####**</tspan></text>
+      <text x="24.0" y="303.1" xml:space="preserve"><tspan fill="#CFFAFE">@@@@@@</tspan></text>
+      <text x="36.0" y="312.6" xml:space="preserve"><tspan fill="#22D3EE">*</tspan><tspan fill="#CFFAFE">@@</tspan><tspan fill="#22D3EE">#</tspan></text>
+      <text x="30.0" y="322.0" xml:space="preserve"><tspan fill="#22D3EE">*</tspan><tspan fill="#CFFAFE">@@</tspan><tspan fill="#22D3EE">####*</tspan></text>
+    </g>
+    <g class="bolt-3" filter="url(#cyan-glow)">
+      <text x="276.8" y="85.8" xml:space="preserve"><tspan fill="#22D3EE">***##</tspan><tspan fill="#CFFAFE">@@</tspan></text>
+      <text x="252.8" y="95.2" xml:space="preserve"><tspan fill="#22D3EE">*#</tspan><tspan fill="#CFFAFE">@@@</tspan><tspan fill="#22D3EE">#*</tspan></text>
+      <text x="246.7" y="104.7" xml:space="preserve"><tspan fill="#22D3EE">*</tspan><tspan fill="#CFFAFE">@@</tspan><tspan fill="#22D3EE">#**</tspan></text>
+      <text x="246.7" y="114.1" xml:space="preserve"><tspan fill="#22D3EE">#</tspan><tspan fill="#CFFAFE">@</tspan><tspan fill="#22D3EE">****</tspan></text>
+      <text x="228.7" y="123.6" xml:space="preserve"><tspan fill="#22D3EE">**+</tspan><tspan fill="#CFFAFE">@@</tspan></text>
+      <text x="240.7" y="133.1" xml:space="preserve"><tspan fill="#22D3EE">##</tspan></text>
+      <text x="240.7" y="142.5" xml:space="preserve"><tspan fill="#22D3EE">##</tspan></text>
+      <text x="234.7" y="151.9" xml:space="preserve"><tspan fill="#22D3EE">*#</tspan><tspan fill="#CFFAFE">@</tspan></text>
+      <text x="204.6" y="161.4" xml:space="preserve"><tspan fill="#22D3EE">+*#***##</tspan></text>
+      <text x="186.5" y="170.8" xml:space="preserve"><tspan fill="#22D3EE">**#*</tspan>  <tspan fill="#22D3EE">+**</tspan></text>
+      <text x="180.5" y="180.3" xml:space="preserve"><tspan fill="#22D3EE">*</tspan></text>
+    </g>
+
+    <g class="bolt-arc-extra" filter="url(#cyan-glow)">
+      <text x="36.0" y="133.1" fill="#E0F2FE" xml:space="preserve">/⚡</text>
+      <text x="252.8" y="104.7" fill="#E0F2FE" xml:space="preserve">/_/</text>
+      <text x="54.1" y="274.8" fill="#E0F2FE" xml:space="preserve">\/</text>
+    </g>
+  </g>
+
+  <!-- Vertical Divider -->
+  <line x1="382" y1="44" x2="382" y2="322" stroke="#1E3A4C" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <!-- Right Column: Neofetch / Terminal Profile Info -->
+  <g class="ui" transform="translate(404, 62)">
+    <text x="0" y="0" font-size="12" fill="#64748B" xml:space="preserve"><tspan fill="#4ADE80">dackin</tspan><tspan fill="#64748B">@</tspan><tspan fill="#5EEAD4">workshop</tspan><tspan fill="#64748B">:~$ </tspan><tspan fill="#E2E8F0">whoami </tspan><tspan class="cursor" fill="#5EEAD4">█</tspan></text>
+
+    <text x="0" y="34" font-size="24" font-weight="700" fill="#4ADE80">Dackin's Workshop</text>
+    <text x="0" y="54" font-size="12.5" fill="#5EEAD4">AI Engineering · Robotics · Computer Vision</text>
+
+    <line x1="0" y1="68" x2="444" y2="68" stroke="#1E3A4C" stroke-width="1"/>
+
+    <g font-size="12.5">
+      <text y="94"><tspan x="0" fill="#F59E0B" font-weight="600">campus</tspan><tspan x="72" fill="#475569">│</tspan><tspan x="88" fill="#E2E8F0">AI Engineering @ ITS Surabaya</tspan></text>
+      <text y="116"><tspan x="0" fill="#F59E0B" font-weight="600">team</tspan><tspan x="72" fill="#475569">│</tspan><tspan x="88" fill="#E2E8F0">Banyubramanta ITS (Software / AUV)</tspan></text>
+      <text y="138"><tspan x="0" fill="#F59E0B" font-weight="600">focus</tspan><tspan x="72" fill="#475569">│</tspan><tspan x="88" fill="#E2E8F0">Deep Learning · RL · AI Agents · CV</tspan></text>
+      <text y="160"><tspan x="0" fill="#F59E0B" font-weight="600">robotics</tspan><tspan x="72" fill="#475569">│</tspan><tspan x="88" fill="#E2E8F0">ROS 2 · Gazebo · ArduPilot · MuJoCo</tspan></text>
+      <text y="182"><tspan x="0" fill="#F59E0B" font-weight="600">langs</tspan><tspan x="72" fill="#475569">│</tspan><tspan x="88" fill="#E2E8F0">Python · C++ · JavaScript · C#</tspan></text>
+      <text y="204"><tspan x="0" fill="#F59E0B" font-weight="600">status</tspan><tspan x="72" fill="#475569">│</tspan><tspan x="88" class="status-dot" fill="#4ADE80">●</tspan><tspan x="102" fill="#CBD5E1">Open for AI &amp; Robotics freelance</tspan></text>
+    </g>
+
+    <g transform="translate(0, 230)">
+      <rect x="0"   y="0" width="26" height="12" rx="3" fill="#0F293A"/>
+      <rect x="32"  y="0" width="26" height="12" rx="3" fill="#15803D"/>
+      <rect x="64"  y="0" width="26" height="12" rx="3" fill="#4ADE80"/>
+      <rect x="96"  y="0" width="26" height="12" rx="3" fill="#5EEAD4"/>
+      <rect x="128" y="0" width="26" height="12" rx="3" fill="#22D3EE"/>
+      <rect x="160" y="0" width="26" height="12" rx="3" fill="#F59E0B"/>
+      <rect x="192" y="0" width="26" height="12" rx="3" fill="#EA580C"/>
+      <rect x="224" y="0" width="26" height="12" rx="3" fill="#94A3B8"/>
+      <text x="444" y="10" text-anchor="end" font-size="10.5" fill="#475569">github.com/Dackin</text>
+    </g>
+  </g>
+</svg>
